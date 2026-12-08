@@ -32,7 +32,7 @@ for r in report1 report2; do
   fi
 done
 
-for r in weekly-buro weekly-veryvery; do
+for r in weekly-buro weekly-veryvery leads-buro; do
   if [ ! -f "$CONF/$r.env" ]; then
     install -o root -g igreport -m 640 "$APP/deploy/$r.env.example" "$CONF/$r.env"
     echo "   создан $CONF/$r.env — впишите токены"
@@ -43,7 +43,7 @@ done
 
 echo "== Службы systemd"
 install -m 644 "$APP"/deploy/systemd/ig-report@.service "$APP"/deploy/systemd/ig-report@.timer \
-  "$APP"/deploy/systemd/ig-report-bot.service "$APP"/deploy/systemd/weekly-report@* /etc/systemd/system/
+  "$APP"/deploy/systemd/ig-report-bot.service "$APP"/deploy/systemd/weekly-report@* "$APP"/deploy/systemd/leads-forwarder@* /etc/systemd/system/
 systemctl daemon-reload
 systemctl enable --now ig-report@report1.timer ig-report@report2.timer >/dev/null
 systemctl enable ig-report-bot.service >/dev/null

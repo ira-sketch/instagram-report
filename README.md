@@ -122,6 +122,26 @@ systemctl list-timers 'weekly-report*'
 Журнал: `journalctl -u weekly-report@weekly-buro -n 100`.
 Надіслати звіт зараз: `sudo bash /opt/instagram-report/deploy/run-weekly.sh buro weekly manual`.
 
+## Ліди з лід-форм Meta → Telegram
+
+Кожні 5 хвилин сервер перевіряє лід-форми Сторінки Red&Ko Buro - En і кожен новий лід надсилає
+окремим повідомленням у групу лідів через @RedKoLeads_bot з тегом @dariaissance (ім'я, email,
+телефон, відповіді з форми, кампанія, час за Берліном). Кожен лід надсилається один раз.
+CRM лишається основним місцем для лідів, Telegram — дубль. Якщо токен Meta перестав працювати,
+у групу прийде попередження (не частіше ніж раз на 12 годин).
+
+Токену системного користувача потрібні доступ до Сторінки з дозволом «Ліди» і дозвіл
+`leads_retrieval` (а також `pages_show_list`, `pages_read_engagement`, `pages_manage_ads`).
+
+```bash
+sudo bash /opt/instagram-report/deploy/update.sh                 # створить /etc/instagram-report/leads-buro.env
+sudo nano /etc/instagram-report/leads-buro.env                   # META_TOKEN, TG_BOT_TOKEN, TG_CHAT_ID
+sudo bash /opt/instagram-report/deploy/run-leads.sh buro test    # показати нові ліди, без відправки
+sudo systemctl enable --now leads-forwarder@buro.timer
+systemctl list-timers 'leads-forwarder*'
+```
+Журнал: `journalctl -u leads-forwarder@buro -n 50`.
+
 ## Как считаются цифры
 
 - **Сравнение с прошлым отчётом**: у подписчиков, показов, взаимодействий и у каждой рекламы
