@@ -1,0 +1,23 @@
+[Unit]
+Description=Forward new Meta lead-form leads to Telegram (%i)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=igreport
+Group=igreport
+WorkingDirectory=/opt/instagram-report
+EnvironmentFile=/etc/instagram-report/leads-%i.env
+ExecStart=/opt/instagram-report/.venv/bin/python -m leads.main --mode scheduled
+TimeoutStartSec=10min
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+ReadWritePaths=/var/lib/instagram-report
